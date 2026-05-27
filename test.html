@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>婚前财产公证态度测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{background:linear-gradient(135deg,#fff5f7,#f0f9ff);min-height:100vh;padding:15px;max-width:500px;margin:0 auto;color:#333}
+.card{background:#fff;border-radius:20px;padding:25px 22px;box-shadow:0 8px 30px rgba(0,0,0,0.06);margin-bottom:20px}
+.title{text-align:center;font-size:23px;font-weight:700;color:#ff6b8b;margin-bottom:8px}
+.subtitle{text-align:center;color:#888;font-size:14px;margin-bottom:25px}
+.question{margin:22px 0}
+.qtext{font-weight:600;font-size:16px;margin-bottom:12px;color:#444}
+.option{background:#f8f9fa;border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;border:2px solid transparent;transition:0.2s}
+.option:hover{border-color:#ffaccf}
+.option.active{background:#fff0f6;border-color:#ff6b8b}
+.btn{background:linear-gradient(90deg,#ff6b8b,#ff8dc8);color:#fff;border:none;border-radius:16px;width:100%;padding:17px;font-size:16px;font-weight:600;margin-top:10px;cursor:pointer}
+.btn:active{opacity:0.9}
+.reset{background:linear-gradient(90deg,#909399,#c8c9cc)}
+.result{display:none;text-align:center;padding:10px 0}
+.result-icon{font-size:50px;margin-bottom:10px}
+.result-name{font-size:22px;font-weight:700;color:#ff6b8b;margin-bottom:12px}
+.result-desc{line-height:1.8;color:#555;text-align:left;background:#fdf2f5;padding:18px;border-radius:14px}
+.tip{text-align:center;font-size:12px;color:#aaa;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="title">💘 婚前财产公证态度测试</div>
+<div class="subtitle">像MBTI一样，测出你的婚恋人格～</div>
+
+<div id="testPage">
+<div class="question">
+<div class="qtext">1. 伴侣提出婚前公证，你的第一反应是？</div>
+<div class="option" data-ans="A">😌 很理性，支持，更有安全感</div>
+<div class="option" data-ans="B">😔 有点难过，觉得不被信任</div>
+<div class="option" data-ans="C">🤔 可以谈，看怎么谈、公不公平</div>
+<div class="option" data-ans="D">🥰 无所谓，感情比钱重要</div>
+</div>
+
+<div class="question">
+<div class="qtext">2. 你认为婚姻最核心的是？</div>
+<div class="option" data-ans="A">🛡️ 权利清晰、边界明确</div>
+<div class="option" data-ans="B">💞 无条件信任、不分你我</div>
+<div class="option" data-ans="C">⚖️ 理性+感性平衡，互相尊重</div>
+<div class="option" data-ans="D">🌟 相爱就好，钱不重要</div>
+</div>
+
+<div class="question">
+<div class="qtext">3. 你更接受哪种财产模式？</div>
+<div class="option" data-ans="A">🧾 清晰划分，各自负责</div>
+<div class="option" data-ans="B">🤝 婚后一体，共同拥有</div>
+<div class="option" data-ans="C">💡 大额划分，日常共用</div>
+<div class="option" data-ans="D">🌈 完全不划分，全靠信任</div>
+</div>
+
+<div class="question">
+<div class="qtext">4. 你觉得“婚前算钱”是？</div>
+<div class="option" data-ans="A">✅ 成熟、负责任</div>
+<div class="option" data-ans="B">💔 功利、伤感情</div>
+<div class="option" data-ans="C">🔧 工具而已，关键看态度</div>
+<div class="option" data-ans="D">🍃 没必要，影响氛围</div>
+</div>
+
+<button class="btn" onclick="doResult()">查看我的人格结果</button>
+<div class="tip">点击选项→答完4题→一键出结果</div>
+</div>
+
+<div id="resultPage" class="result">
+<div class="result-icon" id="ricon"></div>
+<div class="result-name" id="rname"></div>
+<div class="result-desc" id="rdesc"></div>
+<button class="btn reset" onclick="redo()">重新测试</button>
+</div>
+</div>
+
+<script>
+let ans = []
+const opts = document.querySelectorAll('.option')
+opts.forEach(o=>{
+  o.onclick=()=>{
+    const p = o.closest('.question')
+    p.querySelectorAll('.option').forEach(x=>x.classList.remove('active'))
+    o.classList.add('active')
+    const idx = Array.from(p.parentElement.children).indexOf(p)
+    ans[idx] = o.dataset.ans
+  }
+})
+
+function doResult(){
+  if(ans.filter(x=>x).length<4){alert('请完成4道题目哦～');return}
+  const cnt={A:0,B:0,C:0,D:0}
+  ans.forEach(a=>cnt[a]++)
+  let max='C'
+  if(cnt.A>=cnt.B&&cnt.A>=cnt.C&&cnt.A>=cnt.D)max='A'
+  else if(cnt.B>=cnt.C&&cnt.B>=cnt.D)max='B'
+  else if(cnt.D>=cnt.C)max='D'
+
+  const map={
+    A:{icon:'🛡️',name:'理性守护者',desc:'你重视边界与安全感，认为婚前财产公证是理性保障，不占人便宜，也不被占便宜。你相信：先讲清楚，才能爱得更轻松。'},
+    B:{icon:'🌸',name:'纯粹理想主义者',desc:'你相信婚姻是命运一体，算太清会破坏感情温度。你更看重真心，认为提前设防等于预设分开，爱就不该充满防备。'},
+    C:{icon:'⚖️',name:'平衡智慧型',desc:'你不极端，不反对公证也不盲目浪漫。你认为关键不是“要不要”，而是怎么谈、条款是否公平。理性要有温度，感情要有底线。'},
+    D:{icon:'✨',name:'浪漫随心派',desc:'你觉得谈钱太麻烦，感情到位比什么都强。不愿被规则束缚，相信彼此真心能解决问题，爱就简单点，别算来算去。'}
+  }
+  document.getElementById('testPage').style.display='none'
+  document.getElementById('resultPage').style.display='block'
+  document.getElementById('ricon').innerText=map[max].icon
+  document.getElementById('rname').innerText=map[max].icon+' '+map[max].name
+  document.getElementById('rdesc').innerText=map[max].desc
+}
+
+function redo(){
+  ans=[]
+  opts.forEach(o=>o.classList.remove('active'))
+  document.getElementById('testPage').style.display='block'
+  document.getElementById('resultPage').style.display='none'
+}
+</script>
+</body>
+</html>
